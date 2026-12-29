@@ -1,0 +1,17 @@
+order: 2
+job_name: The MorningStar Company
+job_subtitle: Intern Team Lead
+location: Los Banos, California
+date: Jan 2026 – May 2026
+bullets:
+  - title: Intern Technical Lead
+    description: Led a team of interns in building a dashboard for warehouse coordinators to help ensure warehouses are properly replenished.
+  - title: Contributions
+    description: Worked with the logistics teams to create an accurate copy of their historical database for testing. Docker, Streamlit, and SQLAlchemy were used to create the site.
+skills:
+  - Docker
+  - Streamlit
+  - SQLAlchemy
+  - SQL
+  - Team Leadership
+tag: display homepage

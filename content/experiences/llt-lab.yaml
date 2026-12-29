@@ -1,0 +1,20 @@
+order: 3
+job_name: Language, Learning, Teaching Lab
+job_subtitle: Research Assistant
+location: Merced, California
+date: Oct 2023 – Aug 2026
+bullets:
+  - title: Understanding Classroom Behaviors with Multi Object Tracking
+    description: Leading a team of research assistants to create a computer vision pipeline that uses offline tracking and gesture understanding to automatically generate annotations according to researcher specifications.
+  - title: Web Development
+    description: Developed, deployed, and maintained websites hosted on DigitalOcean droplets using SQLAlchemy, Flask, and Docker in order to provide research exercises for eye-tracking studies.
+  - title: Data Analysis
+    description: Helped write and debug data pipelines that preprocess and compress experimental data from existing software, saving researchers time when developing visualizations. Aided PhD students by creating analyses written in R.
+skills:
+  - Computer Vision
+  - Multi-Object Tracking
+  - Flask
+  - SQLAlchemy
+  - Docker
+  - R
+tag: display homepage

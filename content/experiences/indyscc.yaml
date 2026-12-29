@@ -1,0 +1,18 @@
+order: 4
+job_name: IndySCC Competitor — Student Supercomputing Competition
+job_subtitle: Team Member for University of California, Merced · Advised by Dr. Xiaoyi Lu
+location: Merced, California
+date: May 2025 – Dec 2025
+bullets:
+  - title: Bayesian Optimization
+    description: Developed and executed a Bayesian Optimization workflow to tune multiple scientific software packages and benchmark configurations, aiding in achieving 85% of the maximum theoretical throughput on the provided 9-node cluster.
+  - title: Applied Machine Learning
+    description: With a focus on compute-intensive applications, optimized distributed algorithms and improved performance on large-scale compute environments by utilizing Machine Learning models and statistics such as SHAP to visualize and interpret program outputs.
+skills:
+  - HPC
+  - Bayesian Optimization
+  - SHAP
+  - SLURM
+  - Perf
+  - Distributed ML
+tag: display homepage

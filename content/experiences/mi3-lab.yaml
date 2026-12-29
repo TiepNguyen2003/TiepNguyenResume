@@ -1,0 +1,16 @@
+order: 1
+job_name: Machine Intelligence, Interaction, and Imagination (MIII) Lab
+job_subtitle: Undergraduate Researcher · Advised by Dr. Ross Greer
+location: Merced, California
+date: Jan 2026 – Present
+bullets:
+  - title: Effects of Long Covid on Driver Behavior
+    description: Prepared medical dataset of impaired drivers used to study the effects of diseases on behavior, aligning both thermal and visual video features.
+  - title: Contributions
+    description: Wrote dataloader using PyTorch. Experimented with foundational models for feature extraction and extracted gaze patterns.
+skills:
+  - PyTorch
+  - Computer Vision
+  - Thermal & Visual
+  - Foundational Models
+tag: display homepage
