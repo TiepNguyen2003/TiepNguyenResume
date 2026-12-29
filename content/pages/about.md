@@ -16,4 +16,3 @@ When I am away from the keyboard, I enjoy:
 
 - **Email:** [tiepnguyen120803@gmail.com](mailto:tiepnguyen120803@gmail.com)
 - **Phone:** [408 802-9200](tel:+14088029200)
-- **Location:** Palo Alto, California
