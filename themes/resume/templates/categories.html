@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Categories — {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<section class="prose-page">
+  <div class="container container-narrow">
+    <header class="prose-header">
+      <a class="back-link" href="{{ SITEURL }}/blog/">← Back to Blog</a>
+      <h1 class="prose-title">Categories</h1>
+    </header>
+    <div class="tag-row">
+      {% for category, articles in categories|sort %}
+      <a class="skill-pill" href="{{ SITEURL }}/{{ category.url }}">{{ category }} ({{ articles|count }})</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

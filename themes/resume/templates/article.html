@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary|striptags }}{% endblock %}
+
+{% block content %}
+<article class="prose-page">
+  <div class="container container-narrow">
+    <header class="prose-header">
+      <a class="back-link" href="{{ SITEURL }}/blog/">← Back to Blog</a>
+      <div class="note-meta">
+        <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+        <a class="pill" href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+      </div>
+      <h1 class="prose-title">{{ article.title }}</h1>
+      {% if article.tags %}
+      <div class="tag-row">
+        {% for tag in article.tags %}
+        <a class="pill" href="{{ SITEURL }}/{{ tag.url }}">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </header>
+
+    <div class="prose-content">
+      {{ article.content }}
+    </div>
+  </div>
+</article>
+{% endblock %}

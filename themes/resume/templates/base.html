@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{ DEFAULT_LANG }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ SITENAME }} — {{ SITESUBTITLE }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ RESUME.summary }}{% endblock %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ SITEURL }}/theme/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ SITEURL }}/" aria-label="{{ SITENAME }} Home">
+        <span class="brand-mark">TN</span>
+        <span class="brand-name">{{ SITENAME }}</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        {% for label, href in NAV_LINKS %}
+          {% if href.startswith('#') %}
+            <a href="{{ SITEURL }}/{{ href }}">{{ label }}</a>
+          {% else %}
+            <a href="{{ SITEURL }}/{{ href }}">{{ label }}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <p class="footer-name">{{ RESUME.name }}</p>
+        <p class="footer-meta">{{ RESUME.location }} · Built with <a href="https://getpelican.com/" target="_blank" rel="noopener">Pelican</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:{{ RESUME.email }}">{{ RESUME.email }}</a>
+        <a href="tel:{{ RESUME.phone_href }}">{{ RESUME.phone }}</a>
+        <a href="{{ RESUME.linkedin_url }}" target="_blank" rel="noopener">{{ RESUME.linkedin_label }}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ SITEURL }}/theme/js/main.js"></script>
+</body>
+</html>

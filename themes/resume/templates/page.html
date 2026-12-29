@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ SITENAME }}{% endblock %}
+{% block description %}{{ page.summary|striptags if page.summary else RESUME.summary }}{% endblock %}
+
+{% block content %}
+<article class="prose-page">
+  <div class="container container-narrow">
+    <header class="prose-header">
+      <a class="back-link" href="{{ SITEURL }}/">← Back to Resume</a>
+      <h1 class="prose-title">{{ page.title }}</h1>
+      {% if page.summary %}
+      <p class="prose-lead">{{ page.summary|striptags }}</p>
+      {% endif %}
+    </header>
+
+    <div class="prose-content">
+      {{ page.content }}
+    </div>
+  </div>
+</article>
+{% endblock %}
