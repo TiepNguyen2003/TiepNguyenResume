@@ -1,6 +1,3 @@
-from pathlib import Path
-import yaml
-
 AUTHOR = "Tiep Nguyen"
 SITENAME = "Tiep Nguyen"
 SITESUBTITLE = "Aspiring Software Engineer · Machine Learning & Computer Vision"
@@ -10,6 +7,8 @@ PATH = "content"
 ARTICLE_PATHS = ["articles"]
 PAGE_PATHS = ["pages"]
 STATIC_PATHS = ["extra", "images", "files"]
+PLUGIN_PATHS = ["plugins"]
+PLUGINS = ["experiences_loader"]
 
 TIMEZONE = "America/Los_Angeles"
 DEFAULT_LANG = "en"
@@ -114,45 +113,3 @@ RESUME = {
         }
     ],
 }
-
-
-def _normalize_tags(raw_tags):
-    if not raw_tags:
-        return []
-    if isinstance(raw_tags, str):
-        return [t.strip().lower() for t in raw_tags.split(",") if t.strip()]
-    return [str(t).strip().lower() for t in raw_tags if str(t).strip()]
-
-
-def load_experiences(directory="content/experiences"):
-    exp_dir = Path(directory)
-    if not exp_dir.exists():
-        return []
-
-    items = []
-    for path in sorted(list(exp_dir.glob("*.yaml")) + list(exp_dir.glob("*.yml"))):
-        with path.open("r", encoding="utf-8") as fh:
-            data = yaml.safe_load(fh) or {}
-        tags = _normalize_tags(data.get("tags")) + _normalize_tags(data.get("tag"))
-        items.append(
-            {
-                "slug": path.stem,
-                "order": data.get("order", 9999),
-                "job_name": data.get("job_name", ""),
-                "job_subtitle": data.get("job_subtitle", ""),
-                "location": data.get("location", ""),
-                "date": data.get("date", ""),
-                "bullets": data.get("bullets") or [],
-                "skills": data.get("skills") or [],
-                "tags": tags,
-            }
-        )
-
-    items.sort(key=lambda item: (item["order"], item["slug"]))
-    return items
-
-
-EXPERIENCES = load_experiences()
-HOMEPAGE_EXPERIENCES = [
-    exp for exp in EXPERIENCES if "display homepage" in exp["tags"]
-]
